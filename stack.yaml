@@ -1,0 +1,22 @@
+version: 1.0
+provider:
+  name: openfaas
+  gateway: http://127.0.0.1:7445
+functions:
+  web-automator:
+    lang: dockerfile
+    handler: ./web-automator
+    image: geegge/web-automator:latest
+    TEST_ENABLED: false
+    secrets:
+      - openai-api-key
+    environment:
+      CHROME_BIN: "/usr/bin/chromium"
+      CHROMEDRIVER_PATH: "/usr/bin/chromedriver"
+      USER_AGENT: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
+      CONSENT_IFRAME_SELECTOR: "iframe[id^='sp_message_iframe']:not([id='__tcfapiLocator']), iframe[title*='Privacy']:not([id='__tcfapiLocator'])"
+      PROMPT_TEMPLATE_PATH: "prompt.txt"
+      DEBUG: "true"
+      exec_timeout: 90s
+      read_timeout: 90s
+      write_timeout: 90s

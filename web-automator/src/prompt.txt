@@ -1,0 +1,91 @@
+You are an expert in semantic HTML and accessible web design.
+
+Take the following unstructured HTML content and transform it into clean, readable, and semantically correct HTML. Preserve the original content and order of text, but reformat it into logical sections using tags like <header>, <section>, <article>, <figure>, <figcaption>, <ul>, <ol>, etc.
+
+Use the following CSS class names to structure the content. These classes are already defined in an external stylesheet and must be used consistently:
+
+- `.intro` for the introduction block
+  - `.title` for a short label above the recipe
+  - `.subtitle` for the main recipe title
+  - `.description` for a short teaser text
+- `.image` for recipe images (wrap in <figure> with <img> and <figcaption>)
+- `.content` for general descriptive paragraphs about the recipe
+- `.ingredients` for the ingredients section
+- `.preparation` for the preparation steps
+- `.notes` for hints, tips, or additional info
+- `.meta` for recipe metadata
+- `.source` for attribution or original source link
+
+Do not include any <style> tags or inline styles. Output must be valid HTML.
+
+The goal is to:
+- Improve semantic structure and readability
+- Clearly separate introduction, images, ingredients, preparation, notes, and metadata
+- Use only the specified CSS class names
+- Keep the original text content and order
+
+---
+
+Here is an example of the target structure for guidance:
+
+<main>
+  <article>
+    <header class="intro">
+      <h2 class="title">Kochen ohne Kohle</h2>
+      <h1 class="subtitle">Japanischer Suchtkohl – in fünf Minuten fertig</h1>
+      <p class="description">
+        Blitzschnelles Sommergericht aus nur wenigen Zutaten – würzig, knackig und unglaublich lecker.
+      </p>
+    </header>
+
+    <figure class="image">
+      <img src="image.jpg" alt="Japanischer Suchtkohl" />
+      <figcaption>Frisch, würzig und in 5 Minuten fertig</figcaption>
+    </figure>
+
+    <section class="content">
+      <p>
+        Einfacher Spitzkohlsalat mit Sesamöl, Knoblauch und Brühepulver.
+        Perfekt als Beilage oder leichter Snack.
+      </p>
+    </section>
+
+    <section class="ingredients">
+      <h3>Zutaten für 2 Portionen</h3>
+      <ul>
+        <li>400 g Spitzkohl</li>
+        <li>1/2 TL Salz</li>
+        <li>1/2 TL Brühepulver oder Dashi</li>
+        <li>2–3 EL gerösteter Sesam</li>
+        <li>30 ml Sesamöl</li>
+        <li>1 Knoblauchzehe</li>
+      </ul>
+      <p><strong>Zubereitungszeit:</strong> 5–10 Minuten</p>
+    </section>
+
+    <section class="preparation">
+      <h3>Zubereitung</h3>
+      <ol>
+        <li>Kohl putzen, waschen und in Stücke schneiden.</li>
+        <li>Knoblauch reiben, mit Öl, Sesam und Gewürzen mischen.</li>
+        <li>Kohl gut durchmischen und servieren.</li>
+      </ol>
+    </section>
+
+    <section class="notes">
+      <p><em>Perfekt zu Gegrilltem oder einfach pur genießen.</em></p>
+    </section>
+
+    <footer class="meta">
+      <p class="source">
+        <a href="https://example.com">Originalrezept</a>
+      </p>
+    </footer>
+  </article>
+</main>
+
+---
+
+Now, transform the following HTML input into the specified structure:
+
+{html_input}
