@@ -26,7 +26,7 @@ stops helping future runs.
 | `python3 -m pytest --version` | `skipped` | Local `pytest` module is not installed. |
 | `python3 -m flake8 --version` | `skipped` | Local `flake8` module is not installed. |
 | OpenFaaS documentation scan | `pass` | Checked official OpenFaaS docs for Kubernetes install, `faas-cli`, stack YAML, and secrets. |
-| Kubernetes documentation scan | `pass` | Checked official OpenFaaS docs for Kubernetes deployment, `faas-cli`, stack YAML, secrets, and Helm chart installation; cluster installation is out of scope. |
+| Kubernetes documentation scan | `pass` | Checked official OpenFaaS docs for Kubernetes deployment, `faas-cli`, Homebrew install, stack YAML, secrets, and Helm chart installation; cluster installation is out of scope. |
 
 ## Findings
 

@@ -57,7 +57,13 @@ Keep kubeconfig files private. They grant cluster access.
 This guide assumes `kubectl` and Helm are already installed on this workstation.
 Install `faas-cli` if it is not available yet.
 
-Install `faas-cli` on Linux or macOS:
+On macOS, install `faas-cli` with Homebrew:
+
+```bash
+brew install faas-cli
+```
+
+On Linux, install `faas-cli` with the OpenFaaS install script:
 
 ```bash
 curl -sSL https://cli.openfaas.com | sudo -E sh
