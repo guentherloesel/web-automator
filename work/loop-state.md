@@ -33,6 +33,8 @@ stops helping future runs.
 | OpenFaaS Helm install | `pass` | Installed Helm release `openfaas` chart `openfaas-15.0.9` into namespace `openfaas` with `serviceType=ClusterIP`. |
 | OpenFaaS deployment verification | `pass` | `alertmanager`, `gateway`, `nats`, `prometheus`, and `queue-worker` deployments are all available. |
 | OpenFaaS secret check | `pass` | Confirmed `basic-auth` secret exists without reading secret values. |
+| OpenFaaS Ingress install | `pass` | Created `openfaas-gateway` Ingress in namespace `openfaas` for the local Traefik ingress class. |
+| OpenFaaS Ingress verification | `pass` | Local host resolution points to the ingress address; `/` returns `307` to `/ui/`, and `/ui/` returns `401` for Basic Auth. |
 
 ## Findings
 
@@ -47,6 +49,7 @@ stops helping future runs.
 | `WA-LOOP-007` | `done` | README curl example has a malformed quoted command. | Fixed the example while adding deployment documentation. |
 | `WA-LOOP-008` | `done` | Repo did not describe how OpenFaaS is installed on an existing Kubernetes cluster or how this function is deployed there. | Added `docs/openfaas-kubernetes-deployment.md` and linked it from `README.md`. |
 | `WA-LOOP-009` | `done` | OpenFaaS was not installed in the target Kubernetes cluster. | Installed OpenFaaS CE with Helm using `serviceType=ClusterIP` and verified all control-plane deployments are available. |
+| `WA-LOOP-010` | `done` | OpenFaaS should be reachable through the local network via Traefik Ingress. | Ingress is installed and verified through local host resolution; TLS is deferred to a separate loop. |
 
 ## Working Notes
 
@@ -58,8 +61,11 @@ stops helping future runs.
 - The target Kubernetes environment is any existing cluster operated with
   `kubectl` from this workstation.
 - OpenFaaS CE is installed in namespace `openfaas`; functions belong in
-  `openfaas-fn`; gateway access is via `kubectl port-forward -n openfaas
-  svc/gateway 7445:8080`.
+  `openfaas-fn`; gateway admin access is available via `kubectl port-forward -n
+  openfaas svc/gateway 7445:8080`.
+- OpenFaaS also has an HTTP Ingress named `openfaas-gateway` in namespace
+  `openfaas`; the local host resolves to the ingress address; TLS is
+  intentionally deferred to a separate loop.
 - Do not read or print OpenFaaS `basic-auth` secret values unless explicitly
   requested.
 - Prefer small loops with focused verification before touching runtime behavior.
@@ -69,5 +75,6 @@ stops helping future runs.
 1. Add focused tests for HTML simplification and handler failure responses.
 2. Review image download timeout behavior and add a narrow test.
 3. Review GitHub Actions image tags and platform build arguments.
-4. Create the `openai-api-key` OpenFaaS secret and deploy the `web-automator` function.
-5. Decide whether `stack.yaml` should deploy the Docker Hub image or the GHCR image built by GitHub Actions.
+4. Add TLS for the OpenFaaS Ingress.
+5. Create the `openai-api-key` OpenFaaS secret and deploy the `web-automator` function.
+6. Decide whether `stack.yaml` should deploy the Docker Hub image or the GHCR image built by GitHub Actions.

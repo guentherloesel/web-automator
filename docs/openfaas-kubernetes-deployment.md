@@ -101,9 +101,9 @@ helm upgrade openfaas \
   --set serviceType=ClusterIP
 ```
 
-`serviceType=ClusterIP` keeps the OpenFaaS gateway inside the cluster. The local
-workflow below uses `kubectl port-forward` instead of exposing a NodePort or
-Ingress.
+`serviceType=ClusterIP` keeps the OpenFaaS gateway inside the cluster. Use
+`kubectl port-forward` for local admin access, or add an Ingress when the
+gateway should be reachable in the local network.
 
 Wait for the gateway rollout:
 
@@ -133,6 +133,49 @@ kubectl port-forward -n openfaas svc/gateway 7445:8080
 
 Keep the port-forward running while deploying or invoking the function from this
 workstation.
+
+## Expose the OpenFaaS Gateway with Ingress
+
+To make the OpenFaaS gateway reachable from the local network, create an Ingress
+that routes a local hostname to the `openfaas/gateway` service.
+
+Replace `<openfaas-host>` with the hostname configured in local DNS.
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: openfaas-gateway
+  namespace: openfaas
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: <openfaas-host>
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: gateway
+                port:
+                  number: 8080
+```
+
+Apply the manifest:
+
+```bash
+kubectl apply -f <openfaas-gateway-ingress.yaml>
+```
+
+Verify the Ingress:
+
+```bash
+kubectl get ingress -n openfaas openfaas-gateway
+```
+
+OpenFaaS Basic Auth remains enabled. Until TLS is configured, credentials are
+sent over plain HTTP, so keep HTTP access limited to trusted local networks.
 
 ## Log in to OpenFaaS
 
@@ -231,8 +274,8 @@ curl -o output.pdf "http://127.0.0.1:7445/function/web-automator?URL=https://exa
   OpenFaaS CE documentation before production or commercial use.
 - Kubernetes cluster installation is not covered here because this project
   assumes a working cluster and local `kubectl` access already exist.
-- Public ingress, TLS, private registry pull secrets, and GitOps deployment are
-  intentionally out of scope for this first guide.
+- TLS, private registry pull secrets, and GitOps deployment are intentionally
+  out of scope for this first guide.
 
 ## Troubleshooting
 
