@@ -16,11 +16,17 @@ A serverless Python function for OpenFaaS that loads a given web page using Sele
 ```
 URL=<target-url>
 AI_OPTIMIZED=true|false
-out=html|pdf
+OUT=html|pdf
 ```
 
 Example:
 
 ```bash
-curl "http://gateway:8080/function/web-automator?URL=https://example.com&AI_OPTIMIZED=true&OUT=pdf
+curl "http://127.0.0.1:7445/function/web-automator?URL=https://example.com&AI_OPTIMIZED=true&OUT=pdf"
 ```
+
+## Deployment
+
+See [OpenFaaS Deployment to an Existing Kubernetes Cluster](docs/openfaas-kubernetes-deployment.md)
+for installing OpenFaaS on an existing Kubernetes cluster, creating the required
+secret, deploying this function, and verifying an invocation.
