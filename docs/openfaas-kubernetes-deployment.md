@@ -97,8 +97,13 @@ Install OpenFaaS Community Edition:
 ```bash
 helm upgrade openfaas \
   --install openfaas/openfaas \
-  --namespace openfaas
+  --namespace openfaas \
+  --set serviceType=ClusterIP
 ```
+
+`serviceType=ClusterIP` keeps the OpenFaaS gateway inside the cluster. The local
+workflow below uses `kubectl port-forward` instead of exposing a NodePort or
+Ingress.
 
 Wait for the gateway rollout:
 

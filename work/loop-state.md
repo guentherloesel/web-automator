@@ -27,6 +27,12 @@ stops helping future runs.
 | `python3 -m flake8 --version` | `skipped` | Local `flake8` module is not installed. |
 | OpenFaaS documentation scan | `pass` | Checked official OpenFaaS docs for Kubernetes install, `faas-cli`, stack YAML, and secrets. |
 | Kubernetes documentation scan | `pass` | Checked official OpenFaaS docs for Kubernetes deployment, `faas-cli`, Homebrew install, stack YAML, secrets, and Helm chart installation; cluster installation is out of scope. |
+| `kubectl get nodes -o wide` | `pass` | Confirmed the active context reaches the intended Kubernetes cluster. |
+| `helm list -A` | `pass` | Confirmed OpenFaaS was not installed before this loop; existing releases were unrelated. |
+| OpenFaaS namespace install | `pass` | Created `openfaas` and `openfaas-fn` namespaces from the OpenFaaS namespace manifest. |
+| OpenFaaS Helm install | `pass` | Installed Helm release `openfaas` chart `openfaas-15.0.9` into namespace `openfaas` with `serviceType=ClusterIP`. |
+| OpenFaaS deployment verification | `pass` | `alertmanager`, `gateway`, `nats`, `prometheus`, and `queue-worker` deployments are all available. |
+| OpenFaaS secret check | `pass` | Confirmed `basic-auth` secret exists without reading secret values. |
 
 ## Findings
 
@@ -40,6 +46,7 @@ stops helping future runs.
 | `WA-LOOP-006` | `todo` | GitHub Actions multi-arch image build passes a fixed `TARGETPLATFORM=linux/arm64`. | Verify whether the build arg is needed; remove or correct it. |
 | `WA-LOOP-007` | `done` | README curl example has a malformed quoted command. | Fixed the example while adding deployment documentation. |
 | `WA-LOOP-008` | `done` | Repo did not describe how OpenFaaS is installed on an existing Kubernetes cluster or how this function is deployed there. | Added `docs/openfaas-kubernetes-deployment.md` and linked it from `README.md`. |
+| `WA-LOOP-009` | `done` | OpenFaaS was not installed in the target Kubernetes cluster. | Installed OpenFaaS CE with Helm using `serviceType=ClusterIP` and verified all control-plane deployments are available. |
 
 ## Working Notes
 
@@ -50,6 +57,11 @@ stops helping future runs.
   targets require explicit operator approval.
 - The target Kubernetes environment is any existing cluster operated with
   `kubectl` from this workstation.
+- OpenFaaS CE is installed in namespace `openfaas`; functions belong in
+  `openfaas-fn`; gateway access is via `kubectl port-forward -n openfaas
+  svc/gateway 7445:8080`.
+- Do not read or print OpenFaaS `basic-auth` secret values unless explicitly
+  requested.
 - Prefer small loops with focused verification before touching runtime behavior.
 
 ## Next Candidate Loops
@@ -57,4 +69,5 @@ stops helping future runs.
 1. Add focused tests for HTML simplification and handler failure responses.
 2. Review image download timeout behavior and add a narrow test.
 3. Review GitHub Actions image tags and platform build arguments.
-4. Decide whether `stack.yaml` should deploy the Docker Hub image or the GHCR image built by GitHub Actions.
+4. Create the `openai-api-key` OpenFaaS secret and deploy the `web-automator` function.
+5. Decide whether `stack.yaml` should deploy the Docker Hub image or the GHCR image built by GitHub Actions.
