@@ -25,6 +25,8 @@ stops helping future runs.
 | `python3 -m tox --version` | `skipped` | Local `tox` module is not installed. |
 | `python3 -m pytest --version` | `skipped` | Local `pytest` module is not installed. |
 | `python3 -m flake8 --version` | `skipped` | Local `flake8` module is not installed. |
+| OpenFaaS documentation scan | `pass` | Checked official OpenFaaS docs for Kubernetes install, `faas-cli`, stack YAML, and secrets. |
+| Kubernetes documentation scan | `pass` | Checked official OpenFaaS docs for Kubernetes deployment, `faas-cli`, stack YAML, secrets, and Helm chart installation; cluster installation is out of scope. |
 
 ## Findings
 
@@ -36,7 +38,8 @@ stops helping future runs.
 | `WA-LOOP-004` | `todo` | Existing handler test is a placeholder, and OpenFaaS build tests are disabled in `stack.yaml`. | Add meaningful unit tests before enabling build-time validation. |
 | `WA-LOOP-005` | `todo` | Image embedding fetches remote images without a timeout. | Add request timeout and tests around failed image fetches. |
 | `WA-LOOP-006` | `todo` | GitHub Actions multi-arch image build passes a fixed `TARGETPLATFORM=linux/arm64`. | Verify whether the build arg is needed; remove or correct it. |
-| `WA-LOOP-007` | `todo` | README curl example has a malformed quoted command. | Fix documentation in a small docs loop. |
+| `WA-LOOP-007` | `done` | README curl example has a malformed quoted command. | Fixed the example while adding deployment documentation. |
+| `WA-LOOP-008` | `done` | Repo did not describe how OpenFaaS is installed on an existing Kubernetes cluster or how this function is deployed there. | Added `docs/openfaas-kubernetes-deployment.md` and linked it from `README.md`. |
 
 ## Working Notes
 
@@ -45,11 +48,13 @@ stops helping future runs.
   be committed.
 - Runtime checks involving OpenFaaS, Chromium, OpenAI, Kubernetes, or live
   targets require explicit operator approval.
+- The target Kubernetes environment is any existing cluster operated with
+  `kubectl` from this workstation.
 - Prefer small loops with focused verification before touching runtime behavior.
 
 ## Next Candidate Loops
 
-1. Fix README usage example and document local development prerequisites.
-2. Add focused tests for HTML simplification and handler failure responses.
-3. Review image download timeout behavior and add a narrow test.
-4. Review GitHub Actions image tags and platform build arguments.
+1. Add focused tests for HTML simplification and handler failure responses.
+2. Review image download timeout behavior and add a narrow test.
+3. Review GitHub Actions image tags and platform build arguments.
+4. Decide whether `stack.yaml` should deploy the Docker Hub image or the GHCR image built by GitHub Actions.
